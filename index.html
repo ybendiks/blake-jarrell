@@ -216,6 +216,14 @@
             overflow: hidden;
         }
 
+        .hero-bg-photo {
+            position: absolute;
+            inset: 0;
+            background: url('img/club-space-crowd.jpg') center 30% / cover no-repeat;
+            opacity: 0.4;
+            filter: brightness(0.6) saturate(1.3);
+        }
+
         /* Animated aurora/nebula background */
         .hero-aurora {
             position: absolute;
@@ -675,6 +683,69 @@
 
         .platform-link svg { width: 16px; height: 16px; }
 
+        /* ===== LIVE GALLERY ===== */
+        .live-gallery {
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+
+        .live-gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .live-gallery-item {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            aspect-ratio: 4/3;
+        }
+
+        .live-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.85) saturate(1.1);
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+
+        .live-gallery-item:hover img {
+            transform: scale(1.05);
+            filter: brightness(1) saturate(1.2);
+        }
+
+        .live-gallery-item .live-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 1.5rem 1.2rem;
+            background: linear-gradient(transparent, rgba(4, 8, 15, 0.85));
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.4s ease;
+        }
+
+        .live-gallery-item:hover .live-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 640px) {
+            .live-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .live-gallery { padding: 4rem 0; }
+        }
+
         /* ===== ABOUT SECTION ===== */
         .about { background: rgba(6, 14, 26, 0.4); }
 
@@ -696,6 +767,24 @@
         .about-text p strong {
             color: var(--text-primary);
             font-weight: 500;
+        }
+
+        .about-photo {
+            margin-bottom: 2rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .about-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: brightness(0.9) saturate(1.1);
+            transition: transform 0.6s ease;
+        }
+
+        .about-photo:hover img {
+            transform: scale(1.02);
         }
 
         .about-highlights {
@@ -1049,6 +1138,7 @@
             <li><a href="#podcast" onclick="closeMenu()">Podcast</a></li>
             <li><a href="#about" onclick="closeMenu()">About</a></li>
             <li><a href="#tour" onclick="closeMenu()">Tour</a></li>
+            <li><a href="#live" onclick="closeMenu()">Live</a></li>
             <li><a href="#booking" class="nav-cta" onclick="closeMenu()">Book Now</a></li>
         </ul>
         <div class="nav-socials">
@@ -1072,6 +1162,7 @@
 
     <!-- Hero -->
     <section class="hero" id="hero">
+        <div class="hero-bg-photo"></div>
         <div class="hero-aurora"></div>
         <div class="hero-stars" id="stars"></div>
         <canvas class="hero-waveform" id="waveform"></canvas>
@@ -1263,6 +1354,24 @@
         </div>
     </section>
 
+    <!-- Live -->
+    <section class="live-gallery" id="live">
+        <div class="container">
+            <div class="section-label reveal">Live</div>
+            <h2 class="section-title reveal">Club Space Miami</h2>
+            <div class="live-gallery-grid reveal">
+                <div class="live-gallery-item">
+                    <img src="img/club-space-stage.jpg" alt="Blake Jarrell performing at Club Space Miami" loading="lazy">
+                    <div class="live-caption">Main Stage</div>
+                </div>
+                <div class="live-gallery-item">
+                    <img src="img/club-space-booth.jpg" alt="Blake Jarrell behind the decks at Club Space" loading="lazy">
+                    <div class="live-caption">Behind the Decks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Concentrate -->
     <section class="podcast" id="podcast">
         <div class="container">
@@ -1358,7 +1467,11 @@
                     <p>After stepping away from the scene to <strong>battle cancer</strong>, Blake re-emerged with a sharpened perspective and renewed purpose. That experience reshaped everything, bringing a deeper emotional gravity to his music and a clarity of vision that defines his current chapter.</p>
                     <p>Today, his sound sits at the intersection of <strong>progressive house, techno, and melodic trance</strong>, guided by depth, restraint, and long-form storytelling. Influenced by Hernan Cattaneo, Sasha, John Digweed, and Boards of Canada, Blake curates the weekly <strong>Concentrate Selections</strong> series and the long-running <strong>Concentrate Podcast</strong>, with forthcoming releases on <strong>Bedrock, UV, Ray Of Light, Mango Alley, and Dissident</strong>.</p>
                 </div>
-                <div class="about-highlights">
+                <div>
+                    <div class="about-photo">
+                        <img src="img/club-space-close.jpg" alt="Blake Jarrell performing at Club Space Miami" loading="lazy">
+                    </div>
+                    <div class="about-highlights">
                     <div class="highlight-card">
                         <div class="highlight-number">300+</div>
                         <div class="highlight-label">Production Credits</div>
@@ -1374,6 +1487,7 @@
                     <div class="highlight-card">
                         <div class="highlight-number">15+</div>
                         <div class="highlight-label">Years of Concentrate</div>
+                    </div>
                     </div>
                 </div>
             </div>
