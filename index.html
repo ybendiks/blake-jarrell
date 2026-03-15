@@ -332,17 +332,17 @@
         }
 
         .hero-title {
-            font-family: var(--font-display);
-            font-size: clamp(4rem, 12vw, 10rem);
-            line-height: 0.9;
-            letter-spacing: 8px;
             margin-bottom: 1.5rem;
             opacity: 0;
             animation: fadeUp 1s ease 0.5s forwards;
-            background: linear-gradient(180deg, #fff 0%, rgba(91, 190, 199, 0.7) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        }
+
+        .hero-logo {
+            width: clamp(280px, 50vw, 550px);
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 2px 20px rgba(0, 0, 0, 0.4));
         }
 
         .hero-tagline {
@@ -1173,7 +1173,7 @@
         <div class="hero-fog"></div>
         <div class="hero-content">
             <p class="hero-subtitle">DJ &middot; Producer &middot; Artist</p>
-            <h1 class="hero-title">BLAKE JARRELL</h1>
+            <h1 class="hero-title"><img src="img/blake-jarrell-logo-white.png" alt="Blake Jarrell" class="hero-logo"></h1>
             <p class="hero-tagline">300+ releases. 60+ countries. From Space Ibiza to Creamfields to sold-out arenas worldwide. Progressive house, techno, and trance built for the global dancefloor.</p>
             <div class="hero-actions">
                 <a href="#music" class="btn btn-primary">
