@@ -116,6 +116,13 @@
 
         .nav-logo span { color: var(--accent); }
 
+        .nav-logo-img {
+            height: 28px;
+            width: auto;
+            display: block;
+            filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.3));
+        }
+
         .nav-links {
             display: flex;
             gap: 2.5rem;
@@ -332,17 +339,17 @@
         }
 
         .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            line-height: 0.85;
+            letter-spacing: 6px;
             margin-bottom: 0.5rem;
             opacity: 0;
             animation: fadeUp 1s ease 0.5s forwards;
-        }
-
-        .hero-logo {
-            width: clamp(250px, 45vw, 450px);
-            height: auto;
-            display: block;
-            margin: 0 auto;
-            filter: drop-shadow(0 2px 20px rgba(0, 0, 0, 0.4));
+            background: linear-gradient(180deg, #fff 0%, rgba(91, 190, 199, 0.7) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .hero-tagline {
@@ -675,6 +682,14 @@
             overflow: hidden;
         }
 
+        .live-venue-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
         .live-gallery-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -958,6 +973,13 @@
 
         .footer-logo span { color: var(--accent); }
 
+        .footer-logo-img {
+            height: 22px;
+            width: auto;
+            display: block;
+            opacity: 0.7;
+        }
+
         .footer-socials {
             display: flex;
             gap: 1.5rem;
@@ -1122,12 +1144,11 @@
 
     <!-- Navigation -->
     <nav class="nav" id="navbar">
-        <div class="nav-logo">BLAKE<span>.</span>JARRELL</div>
+        <div class="nav-logo"><img src="img/blake-jarrell-logo-white.png" alt="Blake Jarrell" class="nav-logo-img"></div>
         <ul class="nav-links" id="navLinks">
             <li><a href="#music" onclick="closeMenu()">Music</a></li>
-            <li><a href="#tour" onclick="closeMenu()">Tour</a></li>
             <li><a href="#live" onclick="closeMenu()">Live</a></li>
-            <li><a href="#podcast" onclick="closeMenu()">Podcast</a></li>
+            <li><a href="#podcast" onclick="closeMenu()">Weekly Mixes</a></li>
             <li><a href="#about" onclick="closeMenu()">About</a></li>
             <li><a href="#booking" class="nav-cta" onclick="closeMenu()">Book Now</a></li>
             <li class="mobile-socials">
@@ -1173,7 +1194,7 @@
         <div class="hero-fog"></div>
         <div class="hero-content">
             <p class="hero-subtitle">DJ &middot; Producer &middot; Artist</p>
-            <h1 class="hero-title"><img src="img/blake-jarrell-logo-white.png" alt="Blake Jarrell" class="hero-logo"></h1>
+            <h1 class="hero-title">BLAKE JARRELL</h1>
             <p class="hero-tagline">300+ releases. 60+ countries. From Space Ibiza to Creamfields to sold-out arenas worldwide. Progressive house, techno, and trance built for the global dancefloor.</p>
             <div class="hero-actions">
                 <a href="#music" class="btn btn-primary">
@@ -1225,7 +1246,7 @@
                         <p class="release-title">Twenty Miami's Ago</p>
                         <div class="release-meta">
                             <span>EP &middot; 2025</span>
-                            <span class="release-label">Concentrate</span>
+                            <span class="release-label">UV</span>
                         </div>
                     </div>
                     <div class="release-links">
@@ -1261,7 +1282,7 @@
                         <p class="release-title">In the End You'll Know</p>
                         <div class="release-meta">
                             <span>Single &middot; 2025</span>
-                            <span class="release-label">Concentrate</span>
+                            <span class="release-label">UV</span>
                         </div>
                     </div>
                     <div class="release-links">
@@ -1313,58 +1334,16 @@
         </div>
     </section>
 
-    <!-- Tour -->
-    <section class="tour" id="tour">
-        <div class="container">
-            <div class="section-header reveal">
-                <p class="section-label">On The Road</p>
-                <h2 class="section-title">UPCOMING DATES</h2>
-            </div>
-            <div class="tour-list reveal">
-                <div class="tour-item">
-                    <div class="tour-date">
-                        <div class="month">APR</div>
-                        <div class="day">12</div>
-                    </div>
-                    <div class="tour-venue">
-                        <h3>Sample Venue Name</h3>
-                        <p>Miami, FL</p>
-                    </div>
-                    <a href="#booking" class="btn btn-secondary">Tickets</a>
-                </div>
-                <div class="tour-item">
-                    <div class="tour-date">
-                        <div class="month">MAY</div>
-                        <div class="day">24</div>
-                    </div>
-                    <div class="tour-venue">
-                        <h3>Sample Club Name</h3>
-                        <p>Ibiza, Spain</p>
-                    </div>
-                    <a href="#booking" class="btn btn-secondary">Tickets</a>
-                </div>
-                <div class="tour-item">
-                    <div class="tour-date">
-                        <div class="month">JUN</div>
-                        <div class="day">07</div>
-                    </div>
-                    <div class="tour-venue">
-                        <h3>Sample Festival</h3>
-                        <p>Amsterdam, Netherlands</p>
-                    </div>
-                    <a href="#booking" class="btn btn-secondary">Tickets</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Live -->
     <section class="live-gallery" id="live">
         <div class="container">
             <div class="section-header reveal">
                 <div class="section-label">Live</div>
-                <h2 class="section-title">Club Space Miami</h2>
+                <h2 class="section-title">RECENT PERFORMANCES</h2>
             </div>
+
+            <!-- Club Space Miami -->
+            <h3 class="live-venue-title reveal">Club Space Miami</h3>
             <div class="live-gallery-grid reveal">
                 <div class="live-gallery-item live-gallery-featured">
                     <img src="img/club-space-crowd.jpg" alt="Blake Jarrell with crowd at Club Space Miami" loading="lazy">
@@ -1379,17 +1358,36 @@
                     <div class="live-caption">Behind the Decks</div>
                 </div>
             </div>
+
+            <!-- Underground Lives Forever - Amsterdam -->
+            <h3 class="live-venue-title reveal" style="margin-top: 4rem;">Underground Lives Forever &mdash; Amsterdam</h3>
+            <div class="live-gallery-grid reveal">
+                <div class="live-gallery-item">
+                    <img src="img/ulf-amsterdam-1.jpg" alt="Blake Jarrell at Underground Lives Forever, Amsterdam" loading="lazy">
+                    <div class="live-caption">ULF Amsterdam</div>
+                </div>
+                <div class="live-gallery-item">
+                    <img src="img/ulf-amsterdam-2.jpg" alt="Blake Jarrell performing at Underground Lives Forever" loading="lazy">
+                    <div class="live-caption">Behind the Decks</div>
+                </div>
+            </div>
+            <div class="live-video-cta reveal" style="margin-top: 2rem; text-align: center;">
+                <a href="https://www.youtube.com/watch?v=-U0evQTOJu0" target="_blank" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Watch the Full Set
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- Concentrate -->
+    <!-- Weekly Mixes -->
     <section class="podcast" id="podcast">
         <div class="container">
             <!-- Weekly Selections -->
             <div class="podcast-feature reveal">
                 <div class="podcast-visual">
                     <div class="podcast-artwork">
-                        <img src="img/concentrate-selections.webp" alt="Concentrate Selections 039 artwork">
+                        <img src="img/concentrate-selections.webp" alt="Concentrate Selections artwork">
                     </div>
                 </div>
                 <div class="podcast-info">
@@ -1419,46 +1417,10 @@
                 </div>
             </div>
 
-            <!-- Monthly Podcast -->
-            <div class="podcast-feature reveal" style="margin-top: 5rem;">
-                <div class="podcast-info" style="order: 1;">
-                    <p class="section-label">Monthly Radio Show</p>
-                    <h2 class="section-title">CONCENTRATE<br>PODCAST</h2>
-                    <p class="section-desc">The flagship monthly show. Two hours of the newest, freshest, most exclusive progressive house, techno, and trance, mixed and curated by Blake from stages around the globe. Broadcasting for over 15 years.</p>
-                    <div class="podcast-stats">
-                        <div class="stat-item">
-                            <div class="stat-number">150+</div>
-                            <div class="stat-label">Episodes</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">15+</div>
-                            <div class="stat-label">Years Running</div>
-                        </div>
-                    </div>
-                    <div class="podcast-platforms">
-                        <a href="https://open.spotify.com/show/6ZS3LB39GLn50EElrfEJrH" target="_blank" class="platform-link">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-                            Spotify
-                        </a>
-                        <a href="https://podcasts.apple.com/us/podcast/blake-jarrell-concentrate-podcast/id338559262" target="_blank" class="platform-link">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0H5.34zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.199 1.272 1.902 2.79 2.082 4.118h-2.033c-.156-.937-.675-1.946-1.468-2.756-1.236-1.272-2.851-1.972-4.637-1.972-1.762 0-3.377.7-4.637 1.972-.793.81-1.312 1.819-1.468 2.756H3.726c.18-1.328.883-2.846 2.082-4.118 1.608-1.685 3.72-2.587 6.057-2.587zM11.7 7.16c1.427 0 2.742.557 3.72 1.586.744.78 1.201 1.748 1.345 2.738h-2.04c-.12-.546-.408-1.074-.873-1.541-.636-.648-1.396-.984-2.34-.984-.672 0-1.32.216-1.884.612-.528.372-.912.876-1.116 1.464l-.012.042h-2.04c.144-.99.6-1.958 1.345-2.738.978-1.03 2.293-1.586 3.72-1.586l.175.007zm.165 4.4c1.08 0 1.92.84 1.92 1.92 0 .636-.36 1.2-.84 1.5l.24 3.24h-2.4l.18-3.24c-.48-.3-.96-.864-.96-1.5 0-1.08.78-1.92 1.86-1.92z"/></svg>
-                            Apple Podcasts
-                        </a>
-                        <a href="https://soundcloud.com/blake-jarrell-official" target="_blank" class="platform-link">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.175 12.225c-.051 0-.094.046-.101.1l-.233 2.154.233 2.105c.007.058.05.098.101.098.05 0 .09-.04.099-.098l.255-2.105-.27-2.154c-.009-.058-.05-.1-.1-.1m-.899.828c-.06 0-.091.037-.104.094L0 14.479l.172 1.308c.013.06.044.094.104.094.058 0 .09-.038.104-.094l.2-1.308-.2-1.332c-.014-.06-.046-.094-.104-.094m1.845-1.205c-.065 0-.111.052-.111.12l-.214 2.513.214 2.421c0 .065.046.12.111.12.065 0 .111-.055.111-.12l.242-2.421-.242-2.513c0-.068-.046-.12-.111-.12m.937-.438c-.074 0-.126.06-.126.135l-.19 2.95.19 2.87c0 .074.052.131.126.131s.126-.057.126-.131l.215-2.87-.215-2.95c0-.075-.052-.135-.126-.135m.94-.135c-.08 0-.14.068-.14.148l-.173 3.086.173 2.904c0 .08.06.144.14.144.08 0 .14-.064.14-.144l.195-2.904-.195-3.086c0-.08-.06-.148-.14-.148m.943.015c-.09 0-.154.074-.154.16l-.156 2.91.156 2.903c0 .085.064.154.154.154.086 0 .152-.069.152-.154l.18-2.903-.18-2.91c0-.086-.066-.16-.152-.16m.968-.326c-.098 0-.168.083-.168.177l-.14 3.236.14 2.905c0 .093.07.17.168.17.094 0 .168-.077.168-.17l.158-2.905-.158-3.236c0-.094-.074-.177-.168-.177m1.002-.36c-.107 0-.182.09-.182.19l-.123 3.596.123 2.89c0 .1.075.186.182.186.104 0 .182-.086.182-.186l.14-2.89-.14-3.596c0-.1-.078-.19-.182-.19m1.01-.327c-.113 0-.197.098-.197.204l-.107 3.923.107 2.877c0 .106.084.2.197.2.112 0 .197-.094.197-.2l.12-2.877-.12-3.923c0-.106-.085-.204-.197-.204m4.61 1.09c-.24 0-.47.032-.694.08C11.455 8.264 8.27 5.448 4.55 5.448c-.59 0-1.176.082-1.746.229-.19.05-.252.112-.252.28v8.803c0 .18.142.32.316.332h9.97c1.637 0 2.963-1.37 2.963-3.058 0-1.689-1.326-3.059-2.963-3.059"/></svg>
-                            SoundCloud
-                        </a>
-                        <a href="https://www.di.fm/shows/concentrate" target="_blank" class="platform-link">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                            DI.FM
-                        </a>
-                    </div>
-                </div>
-                <div class="podcast-visual" style="order: 2;">
-                    <div class="podcast-artwork">
-                        <img src="img/concentrate-podcast.jpg" alt="Concentrate Podcast artwork">
-                    </div>
-                </div>
+            <!-- Concentrate Podcasts Archive -->
+            <div class="podcast-archive reveal" style="margin-top: 4rem; text-align: center;">
+                <p class="section-desc" style="margin-bottom: 1.5rem;">Explore 15+ years and 150+ episodes of the original monthly radio show.</p>
+                <a href="https://podcasts.apple.com/us/podcast/blake-jarrell-concentrate-podcast/id338559262" target="_blank" class="btn btn-secondary">Concentrate Podcasts Archive</a>
             </div>
         </div>
     </section>
@@ -1473,9 +1435,9 @@
                     <p>Born and raised in <strong>New Orleans</strong>, Blake Jarrell fell in love with electronic music after experiencing sets by progressive pioneers like Sasha and Sander Kleinenberg. His earliest productions were progressive breakbeat tracks, including his debut release on 3 Beat Breaks in 2004.</p>
                     <p>When Hurricane Katrina devastated New Orleans in 2005, Blake relocated to Chicago, a move that transformed his sound from progressive breaks into the <strong>progressive trance</strong> he's now known for worldwide.</p>
                     <p>Already establishing himself on the scene, Blake was <strong>hand-picked by Armin van Buuren</strong> to tour alongside him as direct support, spending over a decade and 60+ countries on the world's biggest stages. That global platform, combined with a relentless studio work ethic, cemented Blake as one of the most respected names in progressive electronic music.</p>
-                    <p>His landmark track <strong>"Boracay"</strong> (2009) became a defining progressive trance anthem, and his catalog now spans 300+ productions on labels including <strong>Armada, Toolroom, Ultra, Black Hole, and Garuda</strong>, earning the support of Tiësto, Pete Tong, and Gabriel &amp; Dresden along the way.</p>
+                    <p>His landmark track <strong>"Boracay"</strong> (2009) became a defining progressive trance anthem, and his catalog now spans 300+ productions on labels including <strong>Armada, Toolroom, Ultra, Black Hole, and Garuda</strong>, earning the support of Ti&euml;sto and Gabriel &amp; Dresden along the way.</p>
                     <p>After stepping away from the scene to <strong>battle cancer</strong>, Blake re-emerged with a sharpened perspective and renewed purpose. That experience reshaped everything, bringing a deeper emotional gravity to his music and a clarity of vision that defines his current chapter.</p>
-                    <p>Today, his sound sits at the intersection of <strong>progressive house, techno, and melodic trance</strong>, guided by depth, restraint, and long-form storytelling. Influenced by Hernan Cattaneo, Sasha, John Digweed, and Boards of Canada, Blake curates the weekly <strong>Concentrate Selections</strong> series and the long-running <strong>Concentrate Podcast</strong>, with forthcoming releases on <strong>Bedrock, UV, Ray Of Light, Mango Alley, and Dissident</strong>.</p>
+                    <p>Today, his sound sits at the intersection of <strong>progressive house, techno, and melodic trance</strong>, guided by depth, restraint, and long-form storytelling. Influenced by Hernan Cattaneo, Sasha, John Digweed, and Boards of Canada, Blake curates the weekly <strong>Concentrate Selections</strong> series, with forthcoming releases on <strong>Bedrock, UV, Ray Of Light, Mango Alley, and Dissident</strong>.</p>
                 </div>
                 <div>
                     <div class="about-photo">
@@ -1513,12 +1475,8 @@
                 <p class="section-desc">Available for festivals, club nights, private events, and brand partnerships worldwide.</p>
                 <div class="booking-grid">
                     <div class="booking-card">
-                        <h3>Booking Inquiries</h3>
-                        <a href="mailto:booking@blakejarrellmusic.com">booking@blakejarrellmusic.com</a>
-                    </div>
-                    <div class="booking-card">
-                        <h3>Management</h3>
-                        <a href="mailto:mgmt@blakejarrellmusic.com">mgmt@blakejarrellmusic.com</a>
+                        <h3>Booking &amp; Inquiries</h3>
+                        <a href="mailto:blakejarrellmusic@gmail.com">blakejarrellmusic@gmail.com</a>
                     </div>
                 </div>
             </div>
@@ -1529,7 +1487,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-inner">
-                <div class="footer-logo">BLAKE<span>.</span>JARRELL</div>
+                <div class="footer-logo"><img src="img/blake-jarrell-logo-white.png" alt="Blake Jarrell" class="footer-logo-img"></div>
                 <div class="footer-socials">
                     <a href="https://www.instagram.com/blakejarrell/" target="_blank" aria-label="Instagram">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
